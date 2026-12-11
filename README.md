@@ -3,6 +3,14 @@
 Web đọc truyện tranh cuộn dọc từ trên xuống, chạy hoàn toàn tĩnh (không cần server, không Firebase).
 Mở bằng cách **bấm đúp `index.html`**, hoặc đưa lên **GitHub Pages**.
 
+## Đăng nhập
+
+Phải đăng nhập mới xem được truyện. Tài khoản đặt trong `js/auth.js` (mặc định `nvhuy` / `@123`).
+Tick *Ghi nhớ đăng nhập* để không phải nhập lại sau khi tắt trình duyệt; nút *Đăng xuất* ở thanh trên cùng.
+
+> Web tĩnh không có server, nên đăng nhập chỉ chặn ở giao diện: ai mở mã nguồn vẫn đọc được tài khoản,
+> và ảnh trong `truyen/` vẫn mở được nếu biết đường dẫn. Không dùng cho nội dung cần bảo mật thật.
+
 ## Cấu trúc thư mục truyện
 
 ```
@@ -23,16 +31,25 @@ truyen/
 
 ## Thêm / sửa truyện
 
-1. Chép thư mục truyện vào `truyen\`.
-2. **Bấm đúp `cap-nhat-truyen.bat`**. File này quét thư mục và tạo `truyen\danh-sach.js`.
-   Trình duyệt không tự liệt kê được thư mục, nên mỗi lần thêm, xoá hoặc đổi tên truyện/chương đều phải chạy lại.
-3. Mở lại (F5) `index.html`.
+Chỉ cần chép thư mục truyện (hoặc chương mới) vào `truyen\` rồi commit + push lên GitHub:
 
-## Đưa lên GitHub Pages
+```
+git add truyen
+git commit -m "Them truyen"
+git push
+```
 
-1. Chạy `cap-nhat-truyen.bat` trước, để có `truyen/danh-sach.js` mới nhất.
-2. Tạo repo trên GitHub và đẩy toàn bộ thư mục lên (kể cả `truyen/` và file `.nojekyll`).
-3. Vào repo → **Settings → Pages → Build and deployment**, chọn *Deploy from a branch*, nhánh `main`, thư mục `/ (root)`.
+GitHub Actions (`.github/workflows/pages.yml`) sẽ tự quét `truyen/`, tạo `truyen/danh-sach.js` và đưa trang lên GitHub Pages.
+Sau khoảng 1–2 phút là thấy truyện mới, không cần sửa code hay chạy gì thêm. Xem tiến trình ở tab **Actions** của repo.
+
+`truyen/danh-sach.js` không nằm trong git (`.gitignore`); trên máy, file này chỉ dùng để xem thử:
+muốn xem bằng cách bấm đúp `index.html` thì **bấm đúp `cap-nhat-truyen.bat`** trước (trình duyệt không tự liệt kê được thư mục).
+
+## Đưa lên GitHub Pages (làm 1 lần)
+
+1. Đẩy toàn bộ thư mục lên repo GitHub (kể cả `truyen/` và `.github/`).
+2. Vào repo → **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
+3. Vào tab **Actions** → *Deploy GitHub Pages* → **Run workflow** (hoặc push một commit bất kỳ).
 
 Giới hạn của GitHub: mỗi file tối đa 100 MB, cả trang Pages nên dưới 1 GB.
 Ảnh PNG rất nặng, nên đổi sang JPG hoặc WebP nếu truyện nhiều.
@@ -43,7 +60,9 @@ Giới hạn của GitHub: mỗi file tối đa 100 MB, cả trang Pages nên d�
 | --- | --- |
 | `index.html` | Trang duy nhất, nạp `truyen/danh-sach.js` và các script |
 | `js/utils.js` | Hàm chung, đọc danh sách truyện, lịch sử đọc |
+| `js/auth.js` | Tài khoản đăng nhập (`AUTH.user`, `AUTH.pass`) và trạng thái đăng nhập |
 | `js/views.js` | Trang chủ, trang truyện, trình đọc |
 | `js/viewer.js` | Khung trình đọc cuộn dọc |
 | `js/app.js` | Điều hướng `#/`, `#/truyen/{tên}`, `#/doc/{tên}/{chương}` |
-| `tools/tao-danh-sach.ps1` | Script tạo danh sách (được `cap-nhat-truyen.bat` gọi) |
+| `tools/tao-danh-sach.ps1` | Script tạo danh sách (được `cap-nhat-truyen.bat` và GitHub Actions gọi) |
+| `.github/workflows/pages.yml` | Tự tạo danh sách và deploy lên GitHub Pages mỗi lần push |

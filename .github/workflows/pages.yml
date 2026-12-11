@@ -1,0 +1,42 @@
+# Moi lan push len master: quet thu muc truyen/, tao truyen/danh-sach.js roi dua ca trang len GitHub Pages.
+# Can bat 1 lan: Settings -> Pages -> Build and deployment -> Source: GitHub Actions
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # can lich su de lay ngay cap nhat cua tung truyen
+          filter: blob:none    # nhung khong tai anh cu trong lich su
+
+      - name: Tao danh sach truyen
+        shell: pwsh
+        run: ./tools/tao-danh-sach.ps1
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,6 +4,39 @@ const Views = {};
 const NO_DATA_MSG = 'Chưa có truyện nào. Hãy chép thư mục truyện vào <code>truyen\\</code> rồi bấm đúp '
   + '<code>cap-nhat-truyen.bat</code> để cập nhật danh sách.';
 
+/* ======================= Đăng nhập ======================= */
+Views.login = function (app, ctx, onSuccess) {
+  document.title = 'Đăng nhập – Web Truyện';
+  app.innerHTML = `
+    <main class="container">
+      <form id="loginForm" class="login-box" autocomplete="on">
+        <h1>Đăng nhập</h1>
+        <label>Tên đăng nhập
+          <input id="loginUser" name="username" autocomplete="username" required autofocus>
+        </label>
+        <label>Mật khẩu
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="check"><input id="loginRemember" type="checkbox"> Ghi nhớ đăng nhập</label>
+        <div id="loginError" class="error small"></div>
+        <button class="btn" type="submit">Đăng nhập</button>
+      </form>
+    </main>`;
+
+  const form = $('#loginForm'), err = $('#loginError'), pass = $('#loginPass');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (login($('#loginUser').value, pass.value, $('#loginRemember').checked)) {
+      onSuccess();
+    } else {
+      err.textContent = 'Sai tên đăng nhập hoặc mật khẩu.';
+      pass.value = '';
+      pass.focus();
+    }
+  }, ctx);
+  form.addEventListener('input', () => { err.textContent = ''; }, ctx);
+};
+
 /* ======================= Trang chủ ======================= */
 Views.home = function (app) {
   app.innerHTML = `

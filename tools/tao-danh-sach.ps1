@@ -35,6 +35,13 @@ function Get-Images([string]$path) {
 
 function To-Ms([datetime]$t) { [long]($t.ToUniversalTime() - [datetime]'1970-01-01').TotalMilliseconds }
 
+# Tren GitHub Actions, ngay sua file la luc checkout (giong nhau het), nen lay thoi gian commit cuoi cua truyen
+$useGit = [bool]$env:GITHUB_ACTIONS
+function Get-GitTime([string]$path) {
+  $s = git -C $root log -1 --format=%ct -- $path 2>$null
+  if ($s -match '^\d+$') { [long]$s * 1000 } else { $null }
+}
+
 $comics = @()
 $totalCh = 0
 $totalImg = 0
@@ -63,7 +70,9 @@ foreach ($c in Get-ChildItem -LiteralPath $dir -Directory | Where-Object { $_.Na
   }
   $totalCh += $chapters.Count
   $coverJson = if ($cover) { Js $cover } else { 'null' }
-  $comics += '  {"name":' + (Js $c.Name) + ',"cover":' + $coverJson + ',"time":' + (To-Ms $time) +
+  $ms = To-Ms $time
+  if ($useGit) { $g = Get-GitTime $c.FullName; if ($g) { $ms = $g } }
+  $comics += '  {"name":' + (Js $c.Name) + ',"cover":' + $coverJson + ',"time":' + $ms +
     ',"chapters":[' + "`n" + ($chJson -join ",`n") + "`n  ]}"
   Write-Host ("  - {0}: {1} chuong" -f $c.Name, $chapters.Count)
 }

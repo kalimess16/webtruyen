@@ -71,6 +71,20 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); o
 body.reader .topbar { display: none; }
 .container > .search { margin-bottom: 4px; }
 
+.logout-btn { margin-left: auto; padding: 6px 12px; }
+
+/* ---------- Đăng nhập ---------- */
+.login-box {
+  max-width: 360px; margin: 8vh auto 0; padding: 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.login-box h1 { font-size: 22px; margin: 0; text-align: center; }
+.login-box label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.login-box label.check { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
+.login-box label.check input { width: auto; }
+.login-box .error:empty { display: none; }
+
 .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
 .section-title { font-size: 18px; margin: 18px 0 12px; }
 .status { color: var(--muted); padding: 10px 0; }
