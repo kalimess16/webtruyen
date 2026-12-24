@@ -1,0 +1,47 @@
+CHƯƠNG TRÌNH DỊCH CHỮ TRÊN ẢNH (Trung -> Việt)
+=============================================
+
+File:
+  dich_anh.py   - chương trình chính
+  chay.bat      - bấm đúp để chạy (đặt cùng thư mục với dich_anh.py)
+  cai_dat.bat   - cài Python + thư viện trên máy mới (chạy 1 lần)
+  ban_dich.txt  - nhật ký: chữ gốc [ZH] và bản dịch [VI] của từng ảnh
+
+CÀI TRÊN MÁY KHÁC
+  1) Copy 3 file dich_anh.py, chay.bat, cai_dat.bat sang cùng một thư mục.
+  2) Bấm đúp cai_dat.bat, chờ đến dòng "CÀI ĐẶT XONG" (cần mạng, 2-5 phút).
+     -> Tự cài Python 3.12 (qua winget, không được thì tải từ python.org)
+        và các thư viện pillow, rapidocr_onnxruntime, numpy. Không cần quyền admin.
+  3) Bấm đúp chay.bat để dịch.
+
+CÁCH DÙNG
+1) Bấm đúp chay.bat
+   -> dịch toàn bộ ảnh trong E:\abc\tt9, lưu PNG cùng tên vào thư mục chứa chay.bat.
+   -> Ảnh nào xong là lưu ngay. Ảnh đã có kết quả sẽ được bỏ qua,
+      nên bị dừng giữa chừng thì chạy lại sẽ làm tiếp.
+
+2) Chạy bằng dòng lệnh (mở cmd trong thư mục này):
+   chay.bat --vao "D:\truyen\chuong10" --ra "D:\truyen\chuong10_vi"
+   chay.bat 005.webp 017.webp          (chỉ làm vài ảnh)
+   chay.bat --lam-lai 005.webp          (làm lại ảnh đã có kết quả)
+
+   --vao      thư mục ảnh gốc (mặc định E:\abc\tt9)
+   --ra       thư mục lưu ảnh (mặc định: thư mục chứa dich_anh.py)
+   --lam-lai  ghi đè ảnh đã dịch
+
+Khi copy sang thư mục khác: copy cả dich_anh.py và chay.bat.
+
+ĐỔI FONT
+  Đặt file font tiếng Việt tên "font.ttf" cạnh dich_anh.py, chương trình sẽ tự dùng.
+  Mặc định dùng Arial Bold của Windows.
+
+LƯU Ý
+- Dịch máy miễn phí nên có câu chưa mượt. Dùng lần lượt 3 nguồn:
+  Google -> Google-2 -> MyMemory. Nguồn nào bị chặn thì tạm nghỉ nguồn đó
+  (1 phút, tăng dần tối đa 30 phút) và tự chuyển sang nguồn khác.
+  Nghỉ 3 giây giữa các ảnh để ít bị chặn.
+  (MyMemory chỉ cho khoảng 5000 ký tự/ngày, dùng làm dự phòng cuối.)
+- Ảnh PNG luôn dưới 3MB (quá thì tự giảm màu/thu nhỏ).
+- Khung chữ là lớp mờ tối bán trong suốt che chữ gốc, chữ Việt chạy ngang,
+  khung mới không đè lên khung chữ khác.
+- OCR có thể đọc sót chữ quá nhỏ hoặc chữ nghệ thuật; dùng --lam-lai sau khi sửa nếu cần.
