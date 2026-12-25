@@ -136,6 +136,33 @@ body.reader { background: #000; }
 .reader-nav { display: flex; gap: 6px; align-items: center; }
 .chapter-select { width: auto; max-width: 220px; }
 .width-select { width: auto; }
+.pager { display: flex; gap: 6px; align-items: center; justify-content: center; }
+.page-select { width: auto; }
+.chapter-end .pager { margin-top: 12px; }
+
+/* ---------- Thanh kéo nhanh ---------- */
+.scrubber {
+  position: fixed; right: 0; top: 110px; bottom: 76px; z-index: 19; width: 28px;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  opacity: .3; transition: opacity .3s;
+}
+.scrubber.active, .scrubber:hover { opacity: .95; }
+.scrubber.dragging { cursor: grabbing; }
+.scrubber-track {
+  position: absolute; right: 6px; top: 22px; bottom: 22px; width: 4px;
+  border-radius: 2px; background: rgba(144, 151, 168, .45);
+}
+.scrubber-thumb {
+  position: absolute; left: 50%; width: 12px; height: 44px; margin: -22px 0 0 -6px;
+  border-radius: 6px; background: var(--primary);
+}
+.scrubber-label {
+  display: none; position: absolute; right: 34px; transform: translateY(-50%);
+  padding: 6px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  background: rgba(15, 17, 21, .95); border: 1px solid var(--line); font-size: 13px;
+}
+.scrubber.dragging .scrubber-label { display: block; }
+
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 21; pointer-events: none; }
 .progress > div { height: 100%; width: 0; background: var(--accent); }
 
@@ -167,5 +194,8 @@ body.reader .status { padding-top: 90px; }
   .reader-nav { flex: 1; }
   .chapter-select { flex: 1; max-width: none; }
   .width-select { display: none; }
+  .reader-bar .pager { width: 100%; }
+  .scrubber { width: 24px; }
+  .to-top { right: 30px; }
   .pages { padding-top: 56px; }
 }

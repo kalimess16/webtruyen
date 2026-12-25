@@ -71,12 +71,18 @@ function getHistory() {
   try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || {}; } catch { return {}; }
 }
 
-function saveHistory(comicId, data) {
+/** Ghi đè lịch sử của một truyện bằng update(lịch sử cũ) */
+function writeHistory(comicId, update) {
   try {
     const h = getHistory();
-    h[comicId] = { ...data, time: Date.now() };
+    h[comicId] = update(h[comicId]);
     localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
   } catch { /* trình duyệt chặn localStorage */ }
+}
+
+/** data = { chapterId, chapterTitle, page, index } */
+function saveHistory(comicId, data) {
+  writeHistory(comicId, prev => mergeHistory(prev, data, Date.now()));
 }
 
 function formatDate(ms) {
@@ -87,5 +93,5 @@ function formatDate(ms) {
 const links = {
   home: () => '#/',
   comic: id => `#/truyen/${enc(id)}`,
-  read: (id, chId) => `#/doc/${enc(id)}/${enc(chId)}`
+  read: (id, chId, page) => `#/doc/${enc(id)}/${enc(chId)}${page ? '/' + page : ''}`
 };

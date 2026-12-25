@@ -1,18 +1,18 @@
 // Điều hướng trong một trang duy nhất (index.html) bằng địa chỉ #/...
 //   #/                 trang chủ
 //   #/truyen/{id}      chi tiết truyện
-//   #/doc/{id}/{ch}    đọc chương
+//   #/doc/{id}/{ch}/{trang}  đọc chương (trang bắt đầu từ 1; thiếu thì theo lịch sử)
 
 let current = null; // { name, view, ctrl }
 
 function route() {
-  const [r = '', a, b] = location.hash.replace(/^#\/?/, '').split('/').map(s => decodeURIComponent(s));
+  const { route: r, id: a, chapterId: b, page } = parseHash(location.hash);
 
   const loggedIn = isLoggedIn();
 
-  // Đang đọc cùng truyện → chỉ đổi chương, không dựng lại trang
+  // Đang đọc cùng truyện → chỉ đổi chương/trang, không dựng lại trang
   if (loggedIn && r === 'doc' && current?.name === 'reader' && current.view?.comicId === a) {
-    current.view.go(b);
+    current.view.go(b, page);
     return;
   }
 
@@ -34,7 +34,7 @@ function route() {
   let name, view;
   switch (r) {
     case 'truyen': name = 'comic';  view = Views.comic(app, ctx, a); break;
-    case 'doc':    name = 'reader'; view = Views.reader(app, ctx, a, b); break;
+    case 'doc':    name = 'reader'; view = Views.reader(app, ctx, a, b, page); break;
     default:       name = 'home';   view = Views.home(app, ctx);
   }
   current = { name, view, ctrl };
@@ -45,6 +45,9 @@ $('#logoutBtn').addEventListener('click', () => {
   if (location.hash.replace(/^#\/?/, '')) location.hash = '#/'; // hashchange sẽ gọi route()
   else route();
 });
+
+// Trình đọc tự khôi phục vị trí, không để trình duyệt cuộn chen vào
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 
 window.addEventListener('hashchange', route);
 route();

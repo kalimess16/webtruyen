@@ -11,6 +11,16 @@ Tick *Ghi nhớ đăng nhập* để không phải nhập lại sau khi tắt tr
 > Web tĩnh không có server, nên đăng nhập chỉ chặn ở giao diện: ai mở mã nguồn vẫn đọc được tài khoản,
 > và ảnh trong `truyen/` vẫn mở được nếu biết đường dẫn. Không dùng cho nội dung cần bảo mật thật.
 
+## Cách đọc
+
+- Mỗi chương chia thành nhiều **trang**, mỗi trang 60 ảnh. Chọn trang ở thanh trên hoặc cuối trang;
+  cuối trang bấm *Trang sau ›*, hết trang cuối thì thành *Chương sau ›*.
+- Phím **←/→**: trang trước / trang sau, hết trang thì sang chương trước / chương sau.
+  Hai nút ‹ › cạnh ô chọn chương luôn đổi chương.
+- **Thanh kéo nhanh** ở mép phải: kéo hoặc chạm để nhảy tới ảnh bất kỳ trong trang đang xem.
+- **Lịch sử đọc** lưu trong trình duyệt: mở lại chương (nút *Đọc tiếp*, danh sách chương) sẽ tự tới đúng trang
+  và ảnh đang xem dở. *Đọc từ đầu* thì bắt đầu lại từ ảnh đầu tiên.
+
 ## Cấu trúc thư mục truyện
 
 ```
@@ -59,10 +69,11 @@ Giới hạn của GitHub: mỗi file tối đa 100 MB, cả trang Pages nên d�
 | File | Nội dung |
 | --- | --- |
 | `index.html` | Trang duy nhất, nạp `truyen/danh-sach.js` và các script |
+| `js/paging.js` | Hàm thuần: phân trang, đọc địa chỉ, lịch sử (test: `node tools/test-paging.js`) |
 | `js/utils.js` | Hàm chung, đọc danh sách truyện, lịch sử đọc |
 | `js/auth.js` | Tài khoản đăng nhập (`AUTH.user`, `AUTH.pass`) và trạng thái đăng nhập |
 | `js/views.js` | Trang chủ, trang truyện, trình đọc |
 | `js/viewer.js` | Khung trình đọc cuộn dọc |
-| `js/app.js` | Điều hướng `#/`, `#/truyen/{tên}`, `#/doc/{tên}/{chương}` |
+| `js/app.js` | Điều hướng `#/`, `#/truyen/{tên}`, `#/doc/{tên}/{chương}/{trang}` |
 | `tools/tao-danh-sach.ps1` | Script tạo danh sách (được `cap-nhat-truyen.bat` và GitHub Actions gọi) |
 | `.github/workflows/pages.yml` | Tự tạo danh sách và deploy lên GitHub Pages mỗi lần push |
